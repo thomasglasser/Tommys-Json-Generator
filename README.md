@@ -1,68 +1,111 @@
-# Tommy's Json Generator
-Data Pack Generators and Guides for my mods
+# Tommy's JSON Generator
 
-https://jsons.thomasglasser.dev/
+Data Pack, Resource Pack, and Modded JSON Generators and Guides for **Minecraft**, **Mineraculous**, and **NeoForge**.
 
-## Contributing
-This project uses [Preact](https://preactjs.com/) and [Vite](https://vitejs.dev/).
-1. Make sure you have [node](https://nodejs.org/), npm, and [git](https://git-scm.com/) installed.
-2. Clone the repository.
-3. Start the dev server.
+[![Available on GitHub](https://rawcdn.githack.com/intergrav/devins-badges/1aec26abb75544baec37249f42008b2fcc0e731f/assets/cozy/available/github_vector.svg)](https://github.com/thomasglasser/Tommys-Json-Generator)
+[![Read the Documentation](https://rawcdn.githack.com/intergrav/devins-badges/1aec26abb75544baec37249f42008b2fcc0e731f/assets/cozy/documentation/ghpages_vector.svg)](https://beta-jsons.thomasglasser.dev/guides/using/)
+[![Discord](https://rawcdn.githack.com/intergrav/devins-badges/1aec26abb75544baec37249f42008b2fcc0e731f/assets/cozy/social/discord-singular_vector.svg)](https://discord.gg/Vd6yX2ngWX)
+
+🌐 **Live Site:** [beta-jsons.thomasglasser.dev](https://beta-jsons.thomasglasser.dev/)
+
+---
+
+## 📁 Repository Overview
+
 ```
-npm run dev
+Tommys-Json-Generator/
+├── .github/workflows/
+│   ├── deploy.yml                  # Builds & deploys static site to GitHub Pages
+│   └── sync-upstream.yml           # Upstream sync workflow with misode/misode.github.io
+├── public/
+│   ├── images/                     # UI icons, container textures, & Minecraft dialog assets
+│   └── mcdoc/                      # Modded mcdoc schema definitions
+│       ├── mineraculous.mcdoc      # Mineraculous registries, looks, & data maps
+│       ├── mineraculouskamikotizations.mcdoc # Kamikotizations expansion schemas
+│       ├── neoforge.mcdoc          # NeoForge modifiers & data maps
+│       ├── loot-table-modifier.mcdoc
+│       └── tauridev.mcdoc
+├── src/
+│   ├── app/
+│   │   ├── components/             # Preact UI, mcdoc renderer, project panel, & 2D/3D previews
+│   │   ├── contexts/               # Theme, locale, project, Spyglass, & version contexts
+│   │   ├── pages/                  # Generators, guides, customized worlds, & tools
+│   │   └── services/               # Data fetching, Spyglass integration, & zip pack export
+│   ├── guides/                     # Markdown guides (using, miraculous, kamikotization, ability, look)
+│   ├── locales/                    # Multi-language UI & generator translation strings
+│   ├── config.json                 # Supported Minecraft versions, languages, & generator configs
+│   └── styles/                     # Tailwind & custom editor styling
+├── package.json                    # Dependencies and npm scripts
+└── vite.config.js                  # Vite build configuration
 ```
-4. Open the browser in `localhost:3000`.
 
-## Guides
-Do you want to contribute a [guide](https://snapshot-jsons.thomasglasser.dev/guides/)?
-1. Add a markdown file in `src/guides/`. It's name will be used in the url.
-2. The beginning of the file contains the metadata of the guide, check the other guides for the format.
-3. Start the dev server with `npm run dev`.
-4. If everything is setup, saving the markdown file will update the guide in the browser.
-5. To support multiple versions, wrap parts of the guide like this:
-```
-{#[1.18] this text will only show when 1.18 is selected #}
-The selected version is {#version#}, and the pack format is {#pack_format#}
-```
+---
 
-## Translating
-misode.github.io supports multiple languages. If you'd like to help us translate this project to your language, it would be really appreciated! If your language is not on this list, please create an issue for it.
+## 🛠 Key Features
 
-[![Localization status](https://weblate.spyglassmc.com/widgets/misode-github-io/-/multi-auto.svg)](https://weblate.spyglassmc.com/engage/misode-github-io/?utm_source=widget)
+* **Mineraculous & Modded Generators**: Schema-validated editors powered by [Spyglass `mcdoc`](https://spyglassmc.com/user/mcdoc/) for Mineraculous (`miraculous`, `kamikotization`, `ability`, `look`, `butterfly_variant`, tags, and data maps), `mineraculouskamikotizations`, and NeoForge modifiers/data maps alongside all vanilla Minecraft generators.
+* **In-Browser Project System**: Save multiple files into projects with cross-file ID autocompletion and export complete Data Pack `.zip` archives directly from the browser.
+* **Addon & Data Pack Guides**: Built-in step-by-step guides in [`src/guides/`](src/guides/) covering Miraculouses, Kamikotizations, Abilities, Looks, and general generator usage.
 
-1. Go to the [Spyglassmc localization website](https://weblate.spyglassmc.com/projects/) (hosted by [SPGoding](https://github.com/SPGoding)).
-2. [Register](https://l10n.spgoding.com/accounts/register) by linking your GitHub account (recommended), or using your email.
-    - Note that the username and email will be shown in the [repository](https://github.com/misode/misode.github.io)'s git commit log.
-3. See the components of misode.github.io [here](https://weblate.spyglassmc.com/projects/misode-github-io/web-app/).
-4. Start translating!
+---
 
-## Modded Generators
-This website contains a few [non-vanilla generators](https://misode.github.io/predicate/). It is possible to contribute additional generators. If instead you are interested in making custom generators but don't want them part of the main website, see the [forking section](#forking) below.
+## 🚀 Development & Contributing
 
-1. Create a new file `public/mcdoc/<your_project>.mcdoc`. This will contain the definitions of the
-2. Create a new generator entry in the `src/app/config.json` file for each generator page that you want to add. Set its `dependency` field to the name of the mcdoc file you created.
-3. Add translation key for each generator in `src/locales/en.json`, named `generator.<id>`, and a translation key named `partner.<dependency>`.
-4. The final step will be to write the generator definitions in the mcdoc file. Apart from the [technical specification](https://spyglassmc.com/user/mcdoc/), there is no documentation for the mcdoc format. It is a custom language describing JSON and NBT structures in the game. I recommend taking a look at how the other modded generators have their types. You can also look at the [vanilla mcdoc definitions](https://github.com/SpyglassMC/vanilla-mcdoc).
-5. Feel free to open a PR even when you are not ready with the types, or if you want help with writing them.
+Built with [Preact](https://preactjs.com/), [TypeScript](https://www.typescriptlang.org/), [Tailwind CSS](https://tailwindcss.com/), and [Vite](https://vitejs.dev/).
 
-## Forking
-You are allowed to fork this repository and use its base as a way to publish your own generator site, but I ask to make a few changes before publishing.
+### Local Setup
+1. Make sure you have [Node.js](https://nodejs.org/), `npm`, and [Git](https://git-scm.com/) installed.
+2. Clone the repository and install dependencies:
+   ```bash
+   npm install
+   ```
+3. Start the Vite dev server:
+   ```bash
+   npm run dev
+   ```
 
-1. Change links to this repo to your own repo. This can be done at the top of `Utils.ts` by changing `export const SOURCE_REPO_URL = ...`.
-2. Remove or replace the Google Analytics tracking code in the root `index.html` file. To avoid breaking the rest of the website, you can replace everything between the `<!-- Global site tag (gtag.js) - Google Analytics -->` markers with this:
-```html
-<script>
-    function gtag() {}
-</script>
-```
-3. Disable the ads, first by remove two lines in `index.html`:
-```html
-<script async src="https://media.ethicalads.io/media/client/ethicalads.min.js"></script>
-...
-<div data-ea-publisher="misode-github-io" data-ea-manual="true" id="ad-placeholder"></div>
-```
-4. Secondly, you can remove the ad component, for example by returning `<></>` in `Ad.tsx`, or by removing the `{!gen.tags?.includes('partners') && <Ad id="data-pack-generator" type="text" />}` line in `SchemaGenerator.tsx`.
-5. Remove the contributors and giscus comment section on the homepage. You can do this easily by removing `<Contributors />` and `<Giscus />` in `Home.tsx`.
-6. Make some other changes to the home page. This will depend on what you need, but you might want to remove stuff like `<WhatsNew />` and/or `<Tools />`.
-7. Edit the `Footer.tsx` component. You can remove the donation link, but I would appreciate if you still kept a note that your fork is based on my work, for example by linking to my github profile or this repository.
-8. Change some of the translations in `src/locales/en.json`. Particularly you might want to change the `title.home` key.
+### Common Scripts
+
+| Command | Purpose |
+|---|---|
+| `npm run dev` | Starts the local Vite development server |
+| `npm run build` | Type-checks with `tsc` and builds production assets to `dist/` |
+| `npm run preview` | Previews the production build locally |
+| `npm run lint` | Runs ESLint across `.ts` and `.tsx` source files |
+
+### Adding or Updating Guides
+1. Add or edit a Markdown file in [`src/guides/`](src/guides/) (the filename becomes its URL slug).
+2. Include YAML frontmatter (`title`, `versions`, `tags`) at the top of the file; inspect existing guides like [`src/guides/miraculous.md`](src/guides/miraculous.md) for formatting.
+3. For version-conditional content, use Spyglass/Misode version tags:
+   ```text
+   {#[1.21] This text only shows when 1.21 is selected #}
+   Selected version: {#version#}, pack format: {#pack_format#}
+   ```
+
+### Adding Modded Generators
+1. Add or update definitions in `public/mcdoc/<dependency>.mcdoc` following the [mcdoc specification](https://spyglassmc.com/user/mcdoc/).
+2. Register each generator entry in [`src/config.json`](src/config.json) with its `dependency` set to the `.mcdoc` filename.
+3. Add translation keys (`generator.<id>` and `partner.<dependency>`) in [`src/locales/en.json`](src/locales/en.json).
+
+### Forking
+You may fork this repository under the MIT License to host your own generator site. Before publishing:
+1. Update `SOURCE_REPO_URL` in [`src/app/Utils.ts`](src/app/Utils.ts).
+2. Remove or replace the Google Analytics snippet in [`index.html`](index.html) (or stub `window.gtag`), and remove `<Giscus />` / `<Contributors />` in [`src/app/pages/Home.tsx`](src/app/pages/Home.tsx) if not needed.
+3. Update titles and branding in [`src/locales/en.json`](src/locales/en.json) and keep attribution in [`src/app/components/Footer.tsx`](src/app/components/Footer.tsx).
+
+---
+
+## 🔗 Links
+
+* 🛠️ [Live JSON Generator](https://jsons.thomasglasser.dev/)
+* 🌐 [Official Mineraculous Wiki](https://mineraculous.wiki.thomasglasser.dev/)
+* 🧩 [Addon-MDK](https://github.com/Mineraculous/Addon-MDK)
+* 🎨 [Templates (Blockbench Models)](https://github.com/Mineraculous/Templates)
+* 📦 [Resources (Public Mod Assets & Data)](https://github.com/Mineraculous/Resources)
+* 💬 [Discord Community](https://discord.gg/Vd6yX2ngWX)
+
+---
+
+## 📄 License
+
+Licensed under the [MIT License](LICENSE), forked from [misode/misode.github.io](https://github.com/misode/misode.github.io).
