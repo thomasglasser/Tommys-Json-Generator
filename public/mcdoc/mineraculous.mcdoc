@@ -17,6 +17,9 @@ use ::java::data::recipe::Smelting
 use ::java::data::recipe::CookingBookCategory
 use ::java::data::recipe::Ingredient
 use ::java::data::loot::function::Conditions as LootConditions
+use ::java::util::slot::EquipmentSlot
+use ::java::util::slot::EquipmentSlotGroup
+use ::java::data::util::MinMaxBounds
 
 // ResourceKey: #[id="<registry>"] string
 // HolderSet: (#[misode_member_name="<registry> or Tag"] #[id(registry="<registry>", tags="allowed")] string | #[misode_member_name="<registry> List"] [#[id="<registry>"] string])
@@ -534,6 +537,15 @@ dispatch minecraft:resource[mineraculous:data_map_ageables] to DataMap<#[id(regi
 	} |
 )>
 
+type ProjectileDamageType = struct {
+	#[misode_member_name="Full"] damage_type: #[id="damage_type"] string,
+}
+
+dispatch minecraft:resource[mineraculous:data_map_projectile_damage_types] to DataMap<#[id(registry="entity_type", tags="allowed")] string, (
+	#[misode_member_name="Damage Type"] #[id="damage_type"] string |
+	#[misode_member_name="Full"] ProjectileDamageType |
+)>
+
 // Abilities
 struct AbilityConditionInstance {
 	type: #[id="mineraculous:ability_condition"] string,
@@ -642,6 +654,10 @@ dispatch mineraculous:ability_action[mineraculous:spectate_entity] to struct Spe
 
 dispatch mineraculous:ability_action[mineraculous:summon_target_dependent_lucky_charm] to struct SummonTargetDependentLuckyCharm {
 	disappear_on_detransformation?: boolean,
+	primary_particle: string,
+	secondary_particle: string,
+	flash_particle?: string,
+	burst_particle?: string,
 	start_sound?: string,
 }
 
@@ -706,10 +722,102 @@ dispatch minecraft:loot_function[mineraculous:set_miraculous_randomly] <F, C>to 
 	...LootConditions<C>,
 }
 
+// Inventory Slots
+enum(string) BuiltInInventorySlotCategory {
+	Storage = "storage",
+	Equipment = "equipment",
+	Accessory = "accessory",
+	Extradimensional = "extradimensional",
+	World = "world",
+}
+type InventorySlotCategory = (#[misode_member_name="Built-In"] BuiltInInventorySlotCategory | string)
+
+struct InventorySlot {
+	type: #[id="mineraculous:inventory_slot_type"] string,
+	...mineraculous:inventory_slot_type[[type]],
+}
+
+dispatch mineraculous:inventory_slot_type[
+	mineraculous:player,
+	mineraculous:ender_chest,
+	mineraculous:abstract_horse,
+	mineraculous:inventory_carrier,
+	mineraculous:container,
+	mineraculous:item_handler,
+	mineraculous:nested_bundle,
+	mineraculous:nested_container,
+] to struct IndexedInventorySlot {
+	slot: int @ 0..,
+}
+
+dispatch mineraculous:inventory_slot_type[
+	mineraculous:item_frame,
+	mineraculous:item_entity,
+	mineraculous:lucky_charm_item_spawner,
+	mineraculous:ominous_item_spawner,
+	mineraculous:abstract_arrow,
+] to struct UnitInventorySlot {}
+
+dispatch mineraculous:inventory_slot_type[mineraculous:equipment] to struct EquipmentInventorySlot {
+	slot: EquipmentSlot,
+}
+
+dispatch mineraculous:inventory_slot_type[mineraculous:curio] to struct CurioInventorySlot {
+	location: struct CurioSlotLocation {
+		identifier: string,
+		index: int @ 0..,
+	},
+}
+
+dispatch mineraculous:inventory_slot_type[mineraculous:nested] to struct NestedInventorySlot {
+	parent: InventorySlot,
+	child: InventorySlot,
+}
+
+struct InventorySlotSource {
+	type: #[id="mineraculous:inventory_slot_source"] string,
+	...mineraculous:inventory_slot_source[[type]],
+}
+
+dispatch mineraculous:inventory_slot_source[mineraculous:single] to struct SingleInventorySlotSource {
+	slot: InventorySlot,
+}
+
+dispatch mineraculous:inventory_slot_source[mineraculous:equipment] to struct EquipmentInventorySlotSource {
+	slots: EquipmentSlotGroup,
+}
+
+dispatch mineraculous:inventory_slot_source[mineraculous:player] to struct PlayerInventorySlotSource {
+	bounds?: MinMaxBounds<int>,
+}
+
+dispatch mineraculous:inventory_slot_source[mineraculous:curios] to struct CuriosInventorySlotSource {
+	identifier?: string,
+	indices?: MinMaxBounds<int>,
+}
+
+dispatch mineraculous:inventory_slot_source[mineraculous:scoped] to struct ScopedInventorySlotSource {
+	categories?: [InventorySlotCategory],
+	recursive?: boolean,
+}
+
+dispatch mineraculous:inventory_slot_source[mineraculous:nested] to struct NestedInventorySlotSource {
+	parent: InventorySlotSource,
+}
+
+dispatch mineraculous:inventory_slot_source[mineraculous:union] to struct UnionInventorySlotSource {
+	sources: [InventorySlotSource],
+}
+
+dispatch mineraculous:inventory_slot_source[mineraculous:exclude] to struct ExcludeInventorySlotSource {
+	base: InventorySlotSource,
+	excluded: InventorySlotSource,
+}
+
 // Loot Conditions
 dispatch minecraft:loot_condition[mineraculous:has_item] to struct HasItem {
 	predicate: ItemPredicate,
-	invert?: boolean,
+	slots?: InventorySlotSource,
 }
 
 dispatch minecraft:loot_condition[mineraculous:nearby_block] to struct NearbyBlock {
