@@ -828,6 +828,42 @@
       "wiki": "https://minecraft.wiki/w/Tag_(Java_Edition)"
     },
     {
+      "id": "tag/villager_trade",
+      "url": "tags/villager-trade",
+      "tags": ["tags"],
+      "path": "tags/villager_trade",
+      "minVersion": "26.1",
+      "wiki": "https://minecraft.wiki/w/Tag_(Java_Edition)"
+    },
+    {
+      "id": "tag/trade_set",
+      "url": "tags/trade-set",
+      "tags": ["tags"],
+      "path": "tags/trade_set",
+      "minVersion": "26.1",
+      "wiki": "https://minecraft.wiki/w/Tag_(Java_Edition)"
+    },
+    {
+      "id": "mineraculous:tag/miraculous",
+      "url": "mineraculous/tags/miraculous",
+      "path": "mineraculous/tags/miraculous",
+      "tags": ["partners"],
+      "dependency": "mineraculous",
+      "minVersion": "1.21",
+      "maxVersion": "1.21",
+      "wiki": "https://mineraculous-beta.wiki.thomasglasser.dev/category/apis/entry/tags/"
+    },
+    {
+      "id": "mineraculous:tag/kamikotization",
+      "url": "mineraculous/tags/kamikotization",
+      "path": "mineraculous/tags/kamikotization",
+      "tags": ["partners"],
+      "dependency": "mineraculous",
+      "minVersion": "1.21",
+      "maxVersion": "1.21",
+      "wiki": "https://mineraculous-beta.wiki.thomasglasser.dev/category/apis/entry/tags/"
+    },
+    {
       "id": "block_definition",
       "url": "assets/blockstate",
       "path": "blockstates",
@@ -904,38 +940,124 @@
       "wiki": "https://minecraft.wiki/w/Sounds.json"
     },
     {
-      "id": "ad_astra:planets",
-      "url": "ad-astra/planets",
-      "path": "planets",
+      "id": "mineraculous:look",
+      "url": "mineraculous/look",
+      "path": "mineraculous/look",
       "tags": ["partners"],
-      "dependency": "ad_astra",
-      "minVersion": "1.20",
-      "maxVersion": "1.20.3",
-      "wiki": "https://ad-astra.terrarium.wiki/datapack.html"
+      "dependency": "mineraculous",
+      "minVersion": "1.21",
+      "maxVersion": "1.21",
+      "wiki": "https://mineraculous-beta.wiki.thomasglasser.dev/category/apis/entry/looks/"
     },
     {
-      "id": "fabric:fabric_mod_json",
-      "url": "fabric/fabric-mod-json",
-      "noPath": true,
+      "id": "mineraculous:data_map_kamikotization_lucky_charms",
+      "url": "mineraculous/data-map-kamikotization-lucky-charms",
+      "path": "mineraculous/data_map_kamikotization_lucky_charms",
       "tags": ["partners"],
-      "dependency": "fabric",
-      "wiki": "https://wiki.fabricmc.net/documentation:fabric_mod_json"
+      "dependency": "mineraculous",
+      "minVersion": "1.21",
+      "maxVersion": "1.21",
+      "wiki": "https://mineraculous-beta.wiki.thomasglasser.dev/category/apis/entry/data_maps/"
     },
     {
-      "id": "fabric:dependency_overrides",
-      "url": "fabric/dependency-overrides",
-      "noPath": true,
+      "id": "mineraculous:data_map_miraculous_lucky_charms",
+      "url": "mineraculous/data-map-miraculous-lucky-charms",
+      "path": "mineraculous/data_map_miraculous_lucky_charms",
       "tags": ["partners"],
-      "dependency": "fabric",
-      "wiki": "https://wiki.fabricmc.net/tutorial:dependency_overrides"
+      "dependency": "mineraculous",
+      "minVersion": "1.21",
+      "maxVersion": "1.21",
+      "wiki": "https://mineraculous-beta.wiki.thomasglasser.dev/category/apis/entry/data_maps/"
     },
     {
-      "id": "immersive_weathering:block_growth",
-      "url": "immersive-weathering/block-growth",
-      "path": "block_growths",
+      "id": "mineraculous:data_map_entity_lucky_charms",
+      "url": "mineraculous/data-map-entity-lucky-charms",
+      "path": "mineraculous/data_map_entity_lucky_charms",
       "tags": ["partners"],
-      "dependency": "immersive_weathering",
-      "minVersion": "1.18.2"
+      "dependency": "mineraculous",
+      "minVersion": "1.21",
+      "maxVersion": "1.21",
+      "wiki": "https://mineraculous-beta.wiki.thomasglasser.dev/category/apis/entry/data_maps/"
+    },
+    {
+      "id": "mineraculous:data_map_miraculous_effects",
+      "url": "mineraculous/data-map-miraculous-effects",
+      "path": "mineraculous/data_map_miraculous_effects",
+      "tags": ["partners"],
+      "dependency": "mineraculous",
+      "minVersion": "1.21",
+      "maxVersion": "1.21",
+      "wiki": "https://mineraculous-beta.wiki.thomasglasser.dev/category/apis/entry/data_maps/"
+    },
+    {
+      "id": "mineraculous:data_map_miraculous_attribute_modifiers",
+      "url": "mineraculous/data-map-miraculous-attribute-modifiers",
+      "path": "mineraculous/data_map_miraculous_attribute_modifiers",
+      "tags": ["partners"],
+      "dependency": "mineraculous",
+      "minVersion": "1.21",
+      "maxVersion": "1.21",
+      "wiki": "https://mineraculous-beta.wiki.thomasglasser.dev/category/apis/entry/data_maps/"
+    },
+    {
+      "id": "mineraculous:data_map_ageables",
+      "url": "mineraculous/data-map-ageables",
+      "path": "mineraculous/data_map_ageables",
+      "tags": ["partners"],
+      "dependency": "mineraculous",
+      "minVersion": "1.21",
+      "maxVersion": "1.21",
+      "wiki": "https://mineraculous-beta.wiki.thomasglasser.dev/category/apis/entry/data_maps/"
+    },
+    {
+      "id": "mineraculous:data_map_projectile_damage_types",
+      "url": "mineraculous/data-map-projectile-damage-types",
+      "path": "mineraculous/data_map_projectile_damage_types",
+      "tags": ["partners"],
+      "dependency": "mineraculous",
+      "minVersion": "1.21",
+      "maxVersion": "1.21",
+      "wiki": "https://mineraculous-beta.wiki.thomasglasser.dev/category/apis/entry/data_maps/"
+    },
+    {
+      "id": "mineraculous:ability",
+      "url": "mineraculous/ability",
+      "path": "mineraculous:ability",
+      "tags": ["partners"],
+      "dependency": "mineraculous",
+      "minVersion": "1.21",
+      "maxVersion": "1.21",
+      "wiki": "https://mineraculous-beta.wiki.thomasglasser.dev/category/apis/entry/abilities/"
+    },
+    {
+      "id": "mineraculous:butterfly_variant",
+      "url": "mineraculous/butterfly-variant",
+      "path": "mineraculous/butterfly_variant",
+      "tags": ["partners"],
+      "dependency": "mineraculous",
+      "minVersion": "1.21",
+      "maxVersion": "1.21",
+      "wiki": "https://mineraculous-beta.wiki.thomasglasser.dev/category/apis/entry/butterfly_variants/"
+    },
+    {
+      "id": "mineraculous:kamikotization",
+      "url": "mineraculous/kamikotization",
+      "path": "mineraculous:kamikotization",
+      "tags": ["partners"],
+      "dependency": "mineraculous",
+      "minVersion": "1.21",
+      "maxVersion": "1.21",
+      "wiki": "https://mineraculous-beta.wiki.thomasglasser.dev/category/apis/entry/kamikotization/"
+    },
+    {
+      "id": "mineraculous:miraculous",
+      "url": "mineraculous/miraculous",
+      "path": "mineraculous:miraculous",
+      "tags": ["partners"],
+      "dependency": "mineraculous",
+      "minVersion": "1.21",
+      "maxVersion": "1.21",
+      "wiki": "https://mineraculous-beta.wiki.thomasglasser.dev/category/apis/entry/miraculous/"
     },
     {
       "id": "neoforge:biome_modifier",
@@ -1053,31 +1175,6 @@
       "dependency": "neoforge",
       "minVersion": "1.20.2",
       "wiki": "https://github.com/neoforged/NeoForge/blob/1.21.x/src/main/java/net/neoforged/neoforge/common/world/StructureModifiers.java"
-    },
-    {
-      "id": "ohthetreesyoullgrow:configured_feature",
-      "url": "ohthetreesyoullgrow/feature",
-      "path": "ohthetreesyoullgrow/configured_feature",
-      "tags": ["partners"],
-      "dependency": "ohthetreesyoullgrow",
-      "minVersion": "1.20",
-      "wiki": "https://github.com/CorgiTaco/Oh-The-Trees-Youll-Grow/wiki/Generating-Your-Tree-With-Data-Packs!"
-    },
-    {
-      "id": "sky_aesthetics:sky",
-      "url": "sky-aesthetics/sky",
-      "path": "sky_aesthetics",
-      "tags": ["partners", "assets"],
-      "dependency": "sky_aesthetics",
-      "minVersion": "1.21.1",
-      "wiki": "https://github.com/TathanDev/SkyAesthetics/wiki/Custom-Sky"
-    },
-    {
-      "id": "create:recipes",
-      "url": "create/recipes",
-      "path": "create",
-      "tags": ["partners"],
-      "dependency": "create"
     },
     {
       "id": "loot-table-modifier:loot_modifier",
@@ -1274,13 +1371,6 @@
       "minVersion": "1.20.1",
       "dependency": "tauridev",
       "wiki": "https://docs.tauridev.eu/jsg/"
-    },
-    {
-      "id": "ars_nouveau:recipes",
-      "url": "ars_nouveau/recipes",
-      "path": "ars_nouveau",
-      "tags": ["partners"],
-      "dependency": "ars_nouveau"
     }
   ],
   "legacyGuides": [
