@@ -17,7 +17,6 @@ interface Props {
 export function Home({}: Props) {
 	const { locale } = useLocale()
 	useTitle(locale('title.home'))
-
 	const smallScreen = useMediaQuery('(max-width: 580px)')
 
 	return <main>
@@ -60,7 +59,7 @@ function PopularGenerators() {
 		<GeneratorCard minimal id="recipe" />
 		<ToolCard title={locale('worldgen')} link="/worldgen/" titleIcon="worldgen" />
 		<ToolCard title={locale('generators.all')} link="/generators/" titleIcon="arrow_right" />
-		<ToolCard title={locale('generators.partners')} link="/partners/" titleIcon="arrow_right" />
+		<ToolCard title={locale('generators.partners')} link="/partners/" titleIcon="arrow_right" tabIndex={-1} />
 	</ToolGroup>
 }
 

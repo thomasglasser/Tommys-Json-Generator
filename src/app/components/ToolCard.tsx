@@ -7,10 +7,11 @@ interface Props {
 	link: string,
 	icon?: keyof typeof Icons,
 	desc?: string,
+	tabIndex?: number,
 }
-export function ToolCard({ title, desc, link, icon, titleIcon }: Props) {
+export function ToolCard({ title, desc, link, icon, titleIcon, tabIndex }: Props) {
 	if (icon || desc) {
-		return <a class="tool-card" href={link}>
+		return <a class="tool-card" href={link} tabIndex={tabIndex}>
 			{icon && Icons[icon]}
 			<div>
 				<ToolHead title={title} titleIcon={titleIcon} />
@@ -19,7 +20,7 @@ export function ToolCard({ title, desc, link, icon, titleIcon }: Props) {
 		</a>
 	}
 
-	return <a class="tool-card" href={link}>
+	return <a class="tool-card" href={link} tabIndex={tabIndex}>
 		<ToolHead title={title} titleIcon={titleIcon} />
 	</a>
 }
