@@ -23,8 +23,7 @@ Tommys-Json-Generator/
 │       ├── mineraculous.mcdoc      # Mineraculous registries, looks, & data maps
 │       ├── mineraculouskamikotizations.mcdoc # Kamikotizations expansion schemas
 │       ├── neoforge.mcdoc          # NeoForge modifiers & data maps
-│       ├── loot-table-modifier.mcdoc
-│       └── tauridev.mcdoc
+│       └── loot-table-modifier.mcdoc
 ├── src/
 │   ├── app/
 │   │   ├── components/             # Preact UI, mcdoc renderer, project panel, & 2D/3D previews
@@ -90,7 +89,7 @@ Built with [Preact](https://preactjs.com/), [TypeScript](https://www.typescriptl
 ### Forking
 You may fork this repository under the MIT License to host your own generator site. Before publishing:
 1. Update `SOURCE_REPO_URL` in [`src/app/Utils.ts`](src/app/Utils.ts).
-2. Remove or replace the Google Analytics snippet in [`index.html`](index.html) (or stub `window.gtag`), and remove `<Giscus />` / `<Contributors />` in [`src/app/pages/Home.tsx`](src/app/pages/Home.tsx) if not needed.
+2. Remove or replace the Google Analytics snippet in [`index.html`](index.html) (or stub `window.gtag`), and remove `<Giscus />` / `<Supporters />` in [`src/app/pages/Home.tsx`](src/app/pages/Home.tsx) if not needed.
 3. Update titles and branding in [`src/locales/en.json`](src/locales/en.json) and keep attribution in [`src/app/components/Footer.tsx`](src/app/components/Footer.tsx).
 
 ---
