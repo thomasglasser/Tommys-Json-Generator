@@ -146,13 +146,8 @@ export async function fetchPreset(versionId: VersionId, registry: string, id: st
 	const version = config.versions.find(v => v.id === versionId)!
 	await validateCache(version)
 	try {
-		let url
-		if (id.startsWith('immersive_weathering:')) {
-			url = `https://raw.githubusercontent.com/AstralOrdana/Immersive-Weathering/main/src/main/resources/data/immersive_weathering/block_growths/${id.slice(21)}.json`
-		} else {
-			const type = ['atlases', 'blockstates', 'items', 'font', 'lang', 'models', 'equipment', 'post_effect'].includes(registry) ? 'assets' : 'data'
-			url = `${mcmeta(version, type)}/${type}/minecraft/${registry}/${id}.json`
-		}
+		const type = ['atlases', 'blockstates', 'items', 'font', 'lang', 'models', 'equipment', 'post_effect'].includes(registry) ? 'assets' : 'data'
+		const url = `${mcmeta(version, type)}/${type}/minecraft/${registry}/${id}.json`
 		const res = await fetch(url)
 		return await res.text()
 	} catch (e) {
@@ -219,11 +214,6 @@ export async function fetchVersions(): Promise<VersionMeta[]> {
 	} catch (e) {
 		throw new Error(`Error occured while fetching versions: ${message(e)}`)
 	}
-}
-
-export function getAssetUrl(versionId: VersionId, type: string, path: string): string {
-	const version = config.versions.find(v => v.id === versionId)!
-	return `${mcmeta(version, 'assets')}/assets/minecraft/${type}/${path}.png`
 }
 
 export async function fetchResources(versionId: VersionId) {

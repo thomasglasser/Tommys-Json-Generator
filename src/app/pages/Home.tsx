@@ -23,11 +23,11 @@ export function Home({}: Props) {
 				<div class="flex flex-col gap-2">
 					<Versions />
 					<Changelog />
+					<WhatsNew />
 				</div>
 				<div class="flex flex-col gap-2">
 					<Guides />
 					<Tools />
-					<WhatsNew />
 				</div>
 			</div>
 			<Supporters />
