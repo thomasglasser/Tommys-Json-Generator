@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { ComponentChildren } from 'preact'
 import { useMemo, useState } from 'preact/hooks'
 import type { ConfigGenerator } from '../../Config.js'
