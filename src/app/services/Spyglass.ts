@@ -565,13 +565,10 @@ function customSymbolRegistrar(summary: McmetaSummary, release: ReleaseVersion):
 		}
 		je.dependency.symbolRegistrar(summary, release)(symbols, ctx)
 
-		// Temporary until spyglass core is updated
 		for (const [registryId, registry] of Object.entries(summary.registries)) {
-			if (['context_float_provider', 'context_float_provider_type', 'context_int_provider', 'context_int_provider_type', 'worldgen/carver_type', 'worldgen/feature_type', 'worldgen/material_condition', 'worldgen/material_condition_type', 'worldgen/material_rule', 'worldgen/material_rule_type'].includes(registryId)) {
-				for (const entryId of registry) {
-					symbols.query(McmetaSummaryUri, registryId, core.ResourceLocation.lengthen(entryId))
-						.enter({ usage: { type: 'declaration' } })
-				}
+			for (const entryId of registry) {
+				symbols.query(McmetaSummaryUri, registryId, core.ResourceLocation.lengthen(entryId))
+					.enter({ usage: { type: 'declaration' } })
 			}
 		}
 	}

@@ -4,6 +4,7 @@ import type { Identifier, NbtTag, Random } from 'deepslate'
 import { Matrix3, Matrix4, NbtByte, NbtCompound, NbtDouble, NbtInt, NbtList, NbtString, Vector } from 'deepslate'
 import type { mat3 } from 'gl-matrix'
 import { quat, vec2 } from 'gl-matrix'
+import yaml from 'js-yaml'
 import { route } from 'preact-router'
 import rfdc from 'rfdc'
 import type { ConfigGenerator } from './Config.js'
@@ -146,6 +147,37 @@ export function versionContent(content: string, version: string) {
 
 	}
 	return content
+}
+
+function findMatchingClose(source: string, index: number) {
+	let depth = 0
+	let iteration = 0
+	while (iteration++ < 1000) {
+		const close = source.indexOf('#}', index)
+		const open = source.indexOf('{#', index)
+		if (close < 0) {
+			console.warn('Missing closing bracket')
+			return source.length
+		}
+		if (open < 0) {
+			if (depth === 0) {
+				return close
+			} else {
+				depth -= 1
+				index = close + 2
+			}
+		} else if (open < close) {
+			depth += 1
+			index = open + 2
+		} else if (depth === 0) {
+			return close
+		} else {
+			depth -= 1
+			index = close + 2
+		}
+	}
+	console.warn('Exceeded max iterations while finding closing bracket')
+	return source.length
 }
 
 export type Color = [number, number, number]

@@ -1,7 +1,6 @@
 import preact from '@preact/preset-vite'
 import html from '@rollup/plugin-html'
 import { env } from 'process'
-import { visualizer } from 'rollup-plugin-visualizer'
 import { defineConfig } from 'vite'
 import { viteStaticCopy } from 'vite-plugin-static-copy'
 import glob from 'fast-glob'
@@ -77,6 +76,11 @@ export default defineConfig({
 						template,
 					})
 				}),
+				...config.legacyGuides.map(g => html({
+					fileName: `guides/${g.id}/index.html`,
+					title: `${g.title} - ${getVersions()}`,
+					template,
+				})),
 			],
 		},
 	},
@@ -91,12 +95,11 @@ export default defineConfig({
 		preact(),
 		viteStaticCopy({
 			targets: [
-				{ src: 'src/styles/giscus.css', dest: 'assets' },
-				{ src: 'src/styles/giscus-burn.css', dest: 'assets' },
-				{ src: 'src/guides/*', dest: 'guides' },
+				{ src: 'src/styles/giscus.css', dest: 'assets', rename: { stripBase: true } },
+				{ src: 'src/styles/giscus-burn.css', dest: 'assets', rename: { stripBase: true } },
+				{ src: 'src/guides/*', dest: 'guides', rename: { stripBase: true } },
 			],
 		}),
-		visualizer({ open: true }),
 		{
 			name: 'watch-guides',
 			enforce: 'post',
