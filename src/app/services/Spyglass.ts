@@ -474,17 +474,18 @@ const initialize: core.ProjectInitializer = async (ctx) => {
 
 	let summary: je.dependency.McmetaSummary
 	try {
-		summary = {	registries: Object.fromEntries((await fetchRegistries(version.id)).entries()),
-		blocks: Object.fromEntries([...(await fetchBlockStates(version.id)).entries()]
-			.map(([id, data]) => [id, data])),
-		fluids: je.dependency.Fluids,
-		commands: { type: 'root', children: {} },
-	}
+		summary = {
+			registries: Object.fromEntries((await fetchRegistries(version.id)).entries()),
+			blocks: Object.fromEntries([...(await fetchBlockStates(version.id)).entries()]
+				.map(([id, data]) => [id, data])),
+			fluids: je.dependency.Fluids,
+			commands: { type: 'root', children: {} },
+		}
 
-	const summaryChecksum = sparkmd5.hash(`${versionChecksum}:${Object.entries(summary.registries).map(([k, v]) => `${k}:${v.length}`).join(',')}`)
+		const summaryChecksum = sparkmd5.hash(`${versionChecksum}:${Object.entries(summary.registries).map(([k, v]) => `${k}:${v.length}`).join(',')}`)
 
-	meta.registerSymbolRegistrar('mcmeta-summary', {
-		checksum: summaryChecksum,
+		meta.registerSymbolRegistrar('mcmeta-summary', {
+			checksum: summaryChecksum,
 			registrar: customSymbolRegistrar(summary, release),
 		})
 	} catch (e) {

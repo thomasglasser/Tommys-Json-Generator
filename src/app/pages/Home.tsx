@@ -23,11 +23,11 @@ export function Home({}: Props) {
 				<div class="flex flex-col gap-2">
 					<Versions />
 					<Changelog />
+					<WhatsNew />
 				</div>
 				<div class="flex flex-col gap-2">
 					<Guides />
 					<Tools />
-					<WhatsNew />
 				</div>
 			</div>
 			<Supporters />
@@ -42,6 +42,9 @@ function Guides() {
 
 	return <ToolGroup title={locale('guides')} link="/guides/" titleIcon="arrow_right">
 		<GuideCard minimal id="using" />
+		<GuideCard minimal id="look" />
+		<GuideCard minimal id="miraculous" />
+		<GuideCard minimal id="kamikotization" />
 	</ToolGroup>
 }
 
