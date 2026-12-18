@@ -1,6 +1,6 @@
 import { useMemo } from 'preact/hooks'
 import supporters from '../../supporters.json'
-import { BtnLink, Card, ChangelogEntry, Footer, GeneratorList, Giscus, ToolCard, ToolGroup } from '../components/index.js'
+import { BtnLink, Card, ChangelogEntry, Footer, GeneratorList, Giscus, GuideCard, ToolCard, ToolGroup } from '../components/index.js'
 import { WhatsNewTime } from '../components/whatsnew/WhatsNewTime.jsx'
 import { useLocale, useTitle } from '../contexts/index.js'
 import { useAsync } from '../hooks/useAsync.js'
@@ -25,6 +25,7 @@ export function Home({}: Props) {
 					<Changelog />
 				</div>
 				<div class="flex flex-col gap-2">
+					<Guides />
 					<Tools />
 					<WhatsNew />
 				</div>
@@ -34,6 +35,14 @@ export function Home({}: Props) {
 			<Footer />
 		</div>
 	</main>
+}
+
+function Guides() {
+	const { locale } = useLocale()
+
+	return <ToolGroup title={locale('guides')} link="/guides/" titleIcon="arrow_right">
+		<GuideCard minimal id="using" />
+	</ToolGroup>
 }
 
 function Tools() {
