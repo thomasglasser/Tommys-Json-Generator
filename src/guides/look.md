@@ -28,7 +28,9 @@ For each context, you assign **Assets** (`mineraculous:look_asset_type`). You ca
 - **`mineraculous:geckolib_model`**: Path to a GeckoLib `.geo.json` model file.
 - **`mineraculous:geckolib_animations`**: Path to a GeckoLib `.animation.json` file.
 - **`mineraculous:item_transforms`**: Custom third-person/first-person item transform formatting. Points either to a standalone `ItemTransforms` JSON or directly to a standard vanilla item/block model JSON containing a `"display"` block.
-- **`mineraculous:transformation_textures`** & **`mineraculous:countdown_textures`**: Multi-frame texture sequences for transformations and timers.
+- **`mineraculous:countdown_textures`**: Multi-frame texture sequences for miraculous countdown timers.
+- **`mineraculous:scope_texture`**: Optional overlay texture used when spyglass scoping.
+- **`mineraculous:cat_staff_texture_layout`**: Optional UV layout overrides for the Cat Staff.
 
 ### Shorthand vs. Full Contexts (Conditional Overrides)
 When configuring a context, you can choose between two modes:
@@ -36,7 +38,7 @@ When configuring a context, you can choose between two modes:
 2. **Full (With Overrides)**: Specify default `assets` along with an optional list of conditional `overrides`. Overrides allow you to change models or textures dynamically when specific gameplay predicates are met! Common predicates include:
    - `mineraculous:active`: When a miraculous or ability is currently active.
    - `mineraculous:missing_pieces`: When suit armor pieces are missing.
-   - `mode`, `thrown`, `storing`: For dynamic weapon/tool states.
+   - `mineraculous:mode`, `mineraculous:thrown`, `mineraculous:storing`: For dynamic weapon/tool states.
 
 ---
 

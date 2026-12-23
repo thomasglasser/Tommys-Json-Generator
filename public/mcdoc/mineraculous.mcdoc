@@ -1,4 +1,5 @@
 use ::java::util::particle::Particle
+use ::java::util::color::RGBA
 use ::java::util::block_state::BlockState
 use ::java::data::advancement::predicate::BlockPredicate
 use ::java::world::item::ItemStack
@@ -15,6 +16,7 @@ use ::java::data::number_provider::IntNumberProvider as NumberProvider
 use ::java::data::tag::Tag
 use ::java::data::recipe::Smelting
 use ::java::data::recipe::CookingBookCategory
+use ::java::data::recipe::CraftingBookCategory
 use ::java::data::recipe::Ingredient
 use ::java::data::loot::function::Conditions as LootConditions
 use ::java::util::slot::EquipmentSlot
@@ -91,7 +93,7 @@ dispatch mineraculous:ability_target_predicate[mineraculous:passive] to struct P
 // Advancement Triggers
 dispatch minecraft:trigger[mineraculous:performed_ability] to TriggerConditions<struct PerformedAbility {
 	...TriggerBase,
-	id?: #[id="mineraculous:ability"] string,
+	key?: #[id="mineraculous:ability"] string,
 	source?: AbilitySourcePredicate,
 	target?: AbilityTargetPredicate,
 }>
@@ -287,6 +289,21 @@ dispatch mineraculous:transformation_edge_appearance[mineraculous:goo] to struct
 	),
 }
 
+// Particles
+dispatch minecraft:particle[mineraculous:orb] to struct OrbParticle {
+	color: #[color="composite_rgb"] int,
+	scale?: float @ 0..,
+	lifetime: int @ 1..,
+}
+
+dispatch minecraft:particle[mineraculous:small_heart] to struct SmallHeartParticle {
+	color: RGBA,
+}
+
+dispatch minecraft:particle[mineraculous:sparkle] to struct SparkleParticle {
+	scale?: float @ 0..,
+}
+
 // Built-In Customization Setting Keys
 struct MiraculousNameCustomizationSetting {
 	"mineraculous:miraculous_name"?: StringCustomizationSettingType,
@@ -302,6 +319,10 @@ struct TransformationAnimationCustomizationSetting {
 
 struct DetransformationAnimationCustomizationSetting {
 	"mineraculous:detransformation_animation"?: TransformationAnimation,
+}
+
+struct ChargeSoundCustomizationSetting {
+	"mineraculous:charge_sound"?: SoundCustomizationSettingType,
 }
 
 struct TransformSoundCustomizationSetting {
@@ -320,8 +341,27 @@ struct TimerEndCustomizationSetting {
 	"mineraculous:timer_end_sound"?: SoundCustomizationSettingType,
 }
 
+dispatch mineraculous:customization_setting_value[mineraculous:particle] to ParticleCustomizationSettingType
+dispatch mineraculous:customization_setting_value[mineraculous:positive_number] to PositiveNumberCustomizationSettingType
+dispatch mineraculous:customization_setting_value[mineraculous:resource_location] to ResourceLocationCustomizationSettingType
+dispatch mineraculous:customization_setting_value[mineraculous:sound] to SoundCustomizationSettingType
+dispatch mineraculous:customization_setting_value[mineraculous:string] to StringCustomizationSettingType
+dispatch mineraculous:customization_setting_value[mineraculous:transformation_animation] to TransformationAnimation
+dispatch mineraculous:customization_setting_value[mineraculous:detransformation_animation] to TransformationAnimation
+
 dispatch minecraft:data_component[mineraculous:customization_data] to struct CustomizationData {
-	customization_settings: UnbakedCustomizationSettings,
+	name_setting?: struct TypedCustomizationSetting {
+		type: #[id="mineraculous:customization_setting_type"] string,
+		id: #[id] string,
+		...mineraculous:customization_setting_type[[type]],
+		optional?: boolean,
+	},
+	customization_settings: struct TypedCustomizationSettings {
+		[#[id] string]: struct TypedCustomizationSettingValue {
+			type: #[id="mineraculous:customization_setting_type"] string,
+			value?: mineraculous:customization_setting_value[[type]],
+		},
+	},
 	looks: struct LooksMap {
 		[#[id="mineraculous:look_context"] string]: string,
 	},
@@ -340,7 +380,6 @@ dispatch minecraft:data_component[mineraculous:power_switch] to struct PowerSwit
 
 dispatch minecraft:data_component[mineraculous:power_state] to enum(string) PowerState {
 	Camouflaged = "camouflaged",
-	Charged = "charged",
 	Active = "active",
 	Countdown_0 = "countdown_0",
 	Countdown_1 = "countdown_1",
@@ -350,11 +389,15 @@ dispatch minecraft:data_component[mineraculous:power_state] to enum(string) Powe
 	Powered = "powered",
 }
 
-dispatch minecraft:data_component[mineraculous:kwami_foods] to struct KwamiFoods {
-	preferred_foods: #[id(registry="item", tags="required")] string,
-	treats: #[id(registry="item", tags="required")] string,
-	default_eat_ticks?: int @ 1..,
-	is_left_handed?: boolean,
+dispatch minecraft:data_component[mineraculous:kwami_data] to struct KwamiData {
+	id?: UUID,
+	foods?: struct KwamiFoods {
+		preferred_foods: #[id(registry="item", tags="required")] string,
+		treats: #[id(registry="item", tags="required")] string,
+		default_eat_ticks?: int @ 1..,
+		is_left_handed?: boolean,
+	},
+	name?: Text,
 }
 
 dispatch minecraft:data_component[mineraculous:eating_item] to struct EatingItem {
@@ -389,7 +432,10 @@ dispatch minecraft:data_component[mineraculous:butterfly_cane_mode] to enum(stri
 	Throw = "throw",
 }
 
-dispatch minecraft:data_component[mineraculous:revertible_item_id] to UUID
+dispatch minecraft:data_component[mineraculous:reversion] to struct Reversion {
+	id: UUID,
+	original?: SingleItem,
+}
 
 dispatch minecraft:data_component[mineraculous:lucky_charm] to struct LuckyCharm {
 	target?: UUID,
@@ -404,6 +450,8 @@ dispatch minecraft:data_component[mineraculous:miraculous_id] to UUID
 dispatch minecraft:data_component[mineraculous:tool_id] to int @ 0..
 
 dispatch minecraft:data_component[mineraculous:kamikotization] to #[id="mineraculous:kamikotization"] string
+
+dispatch minecraft:data_component[mineraculous:kamikotizing] to InventorySlot
 
 dispatch minecraft:data_component[mineraculous:kamikotized] to boolean
 
@@ -420,9 +468,9 @@ struct LookAssets {
 enum(string) ModPredicates {
 	Active = "mineraculous:active",
 	MissingPieces = "mineraculous:missing_pieces",
-	Mode = "mode",
-	Thrown = "thrown",
-	Storing = "storing",
+	Mode = "mineraculous:mode",
+	Thrown = "mineraculous:thrown",
+	Storing = "mineraculous:storing",
 }
 
 struct ContextAssets {
@@ -469,7 +517,6 @@ enum(string) BuiltInLookAssetType {
 	GeckolibAnimations = "mineraculous:geckolib_animations",
 	ItemTransforms = "mineraculous:item_transforms",
 	FlatTexture = "mineraculous:flat_texture",
-	TransformationTextures = "mineraculous:transformation_textures",
 	CountdownTextures = "mineraculous:countdown_textures",
 	ScopeTexture = "mineraculous:scope_texture",
 	CatStaffTextureLayout = "mineraculous:cat_staff_texture_layout",
@@ -484,11 +531,6 @@ dispatch mineraculous:look_asset[mineraculous:geckolib_animations] to string
 dispatch mineraculous:look_asset[mineraculous:item_transforms] to string
 
 dispatch mineraculous:look_asset[mineraculous:flat_texture] to string
-
-dispatch mineraculous:look_asset[mineraculous:transformation_textures] to struct TransformationTextures {
-	base: string,
-	texture_count: int @ 1..,
-}
 
 dispatch mineraculous:look_asset[mineraculous:countdown_textures] to struct CountdownTextures {
 	base: string,
@@ -736,6 +778,13 @@ dispatch mineraculous:ability_condition[mineraculous:target] to struct TargetCon
 }
 
 // Recipe Serializers
+dispatch minecraft:recipe_serializer[
+	mineraculous:crafting_special_cheesewedge,
+	mineraculous:crafting_special_taperepairitem,
+] to struct SimpleCraftingSpecial {
+	category?: CraftingBookCategory,
+}
+
 dispatch minecraft:recipe_serializer[mineraculous:oven_cooking] to Smelting
 
 dispatch minecraft:recipe_serializer[
@@ -952,6 +1001,7 @@ dispatch minecraft:resource[mineraculous:miraculous] to struct Miraculous {
 		...MiraculousNameCustomizationSetting,
 		...TransformationAnimationCustomizationSetting,
 		...DetransformationAnimationCustomizationSetting,
+		...ChargeSoundCustomizationSetting,
 		...TransformSoundCustomizationSetting,
 		...DetransformSoundCustomizationSetting,
 		...TimerWarningSoundCustomizationSetting,
