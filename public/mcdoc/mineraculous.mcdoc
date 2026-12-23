@@ -191,11 +191,13 @@ struct CustomizationSettingDefinitions {
 }
 
 // Transformation Animations
+struct TransformationOrigin {
+	type: #[id="mineraculous:transformation_origin"] string,
+	...mineraculous:transformation_origin[[type]],
+}
+
 struct TransformationAnimation {
-	origin: struct TransformationOrigin {
-		type: #[id="mineraculous:transformation_origin"] string,
-		...mineraculous:transformation_origin[[type]],
-	},
+	origin: TransformationOrigin,
 	spread: struct TransformationSpread {
 		type: #[id="mineraculous:transformation_spread"] string,
 		...mineraculous:transformation_spread[[type]],
@@ -212,7 +214,19 @@ struct TransformationAnimation {
 		type: #[id="mineraculous:transformation_edge_appearance"] string,
 		...mineraculous:transformation_edge_appearance[[type]],
 	},
+	cover?: struct TransformationCover {
+		type: #[id="mineraculous:transformation_cover"] string,
+		...mineraculous:transformation_cover[[type]],
+	},
 	duration?: int @ 10..600,
+}
+
+// Transformation Covers
+dispatch mineraculous:transformation_cover[mineraculous:texture] to struct TextureTransformationCover {
+	texture: string,
+	veins?: string,
+	cover_portion: float @ 0..1,
+	hold_portion: float @ 0..1,
 }
 
 // Transformation Origins
@@ -220,7 +234,10 @@ dispatch mineraculous:transformation_origin[mineraculous:body] to struct BodyTra
 	height?: float @ 0..1,
 }
 
-dispatch mineraculous:transformation_origin[mineraculous:source] to struct SourceTransformationOrigin {}
+dispatch mineraculous:transformation_origin[mineraculous:source] to struct SourceTransformationOrigin {
+	fallback?: TransformationOrigin,
+	reversed?: boolean,
+}
 
 // Transformation Spreads
 dispatch mineraculous:transformation_spread[mineraculous:linear] to struct LinearTransformationSpread {}
@@ -237,6 +254,11 @@ dispatch mineraculous:transformation_edge_shape[mineraculous:waves] to struct Wa
 	frequency?: double @ 1..30,
 }
 
+dispatch mineraculous:transformation_edge_shape[mineraculous:blobs] to struct BlobsTransformationEdgeShape {
+	amplitude?: double @ 0..8,
+	spacing?: double @ 1..16,
+}
+
 dispatch mineraculous:transformation_edge_shape[mineraculous:spikes] to struct SpikesTransformationEdgeShape {
 	height?: double @ 0..16,
 	spacing?: double @ 1..20,
@@ -247,6 +269,22 @@ dispatch mineraculous:transformation_edge_shape[mineraculous:spikes] to struct S
 // Transformation Edge Appearances
 dispatch mineraculous:transformation_edge_appearance[mineraculous:glowing] to struct GlowingTransformationEdgeAppearance {
 	sparks?: boolean,
+}
+
+dispatch mineraculous:transformation_edge_appearance[mineraculous:goo] to struct GooTransformationEdgeAppearance {
+	specks?: boolean,
+	color?: (
+		#[misode_member_name="RGB Hex"] #[color="hex_rgb"] string |
+		#[misode_member_name="Built-In"] #[color="named"] TextColor |
+	),
+	shade_color?: (
+		#[misode_member_name="RGB Hex"] #[color="hex_rgb"] string |
+		#[misode_member_name="Built-In"] #[color="named"] TextColor |
+	),
+	speck_color?: (
+		#[misode_member_name="RGB Hex"] #[color="hex_rgb"] string |
+		#[misode_member_name="Built-In"] #[color="named"] TextColor |
+	),
 }
 
 // Built-In Customization Setting Keys
@@ -293,13 +331,12 @@ dispatch minecraft:data_component[mineraculous:charged] to boolean
 
 dispatch minecraft:data_component[mineraculous:kwami_id] to UUID
 
-dispatch minecraft:data_component[mineraculous:transformation_state] to struct TransformationState {
-	transforming: boolean,
-	remaining_frames?: int,
-	animate_suit: boolean,
-}
-
 dispatch minecraft:data_component[mineraculous:remaining_ticks] to int @ 0..
+
+dispatch minecraft:data_component[mineraculous:power_switch] to struct PowerSwitch {
+	game_time: long,
+	previous_state: PowerState,
+}
 
 dispatch minecraft:data_component[mineraculous:power_state] to enum(string) PowerState {
 	Camouflaged = "camouflaged",
@@ -369,6 +406,11 @@ dispatch minecraft:data_component[mineraculous:tool_id] to int @ 0..
 dispatch minecraft:data_component[mineraculous:kamikotization] to #[id="mineraculous:kamikotization"] string
 
 dispatch minecraft:data_component[mineraculous:kamikotized] to boolean
+
+dispatch minecraft:data_component[mineraculous:pending_kamikotization] to struct PendingKamikotization {
+	owner: UUID,
+	result: ItemStack,
+}
 
 // Looks
 struct LookAssets {
@@ -607,6 +649,8 @@ dispatch mineraculous:ability_action[mineraculous:apply_effects_or_destroy] to s
 dispatch mineraculous:ability_action[mineraculous:convert_and_tame] to struct ConvertAndTame {
 	conversion: #[id="entity_type"] string,
 	apply_sound?: string,
+	transformation_animation?: string,
+	detransformation_animation?: string,
 }
 
 dispatch mineraculous:ability_action[mineraculous:passive_infinite_effects] to struct PassiveInfiniteEffects {
@@ -900,9 +944,9 @@ struct ColorPalette {
 // Miraculous
 dispatch minecraft:resource[mineraculous:miraculous] to struct Miraculous {
 	palette: ColorPalette,
-	acceptable_slot: string,
+	curios_slot_source: CuriosInventorySlotSource,
 	tool: SingleItem,
-	tool_slot?: string,
+	tool_slot_source?: InventorySlotSource,
 	customization_setting_definitions?: CustomizationSettingDefinitions,
 	customization_settings?: struct MiraculousCustomizationSettings {
 		...MiraculousNameCustomizationSetting,

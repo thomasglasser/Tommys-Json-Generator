@@ -18,8 +18,8 @@ Miraculouses are core items that players wear to transform, gain buffs, and acti
 
 ### Core Properties & Tool
 - **Palette**: Set your miraculous's three-tier `palette` (primary, secondary, tertiary) using RGB hex codes or built-in text colors. Primary is used for names, HUDs, and kwami colors; secondary for essence orbs and visual accents; tertiary for jewel transformation flashes and beams.
-- **Acceptable Slot**: The Curios slot ID where the miraculous can be equipped (e.g., `necklace`, `ring`, `bracelet`).
-- **Tool**: Configure the weapon or tool granted upon transforming (e.g., cane, yo-yo, staff). You can specify a single item and an optional tool slot.
+- **Curios Slot Source (`curios_slot_source`)**: A Curios slot selector defining which Curios slot ID (and optional index bounds) the miraculous can be equipped in (e.g., `{"identifier": "necklace"}`).
+- **Tool**: Configure the weapon or tool granted upon transforming (e.g., cane, yo-yo, staff). You can specify a single item and an optional **`tool_slot_source`** (an `InventorySlotSource` such as `{"type": "mineraculous:curios", "identifier": "belt"}` or `{"type": "mineraculous:equipment", "slots": "mainhand"}`).
 
 ### Abilities
 - **Active Ability**: Configure the primary activated power (`active_ability`). You can specify this as a simple ability ID string reference (e.g., `"mineraculous:cataclysm"`) if using defaults, or provide an **Ability Instance** object to override properties (such as `continuous_ticks`, `start_sound`, `stop_sound`) and define extra settings.
