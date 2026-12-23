@@ -40,10 +40,10 @@ export async function renderItem(version: VersionId, item: ItemStack, baseCompon
 
 	// Mods
 	const namespace = item.id.namespace
-	if (MODS[namespace]) {
+	const modCfg = MODS[namespace]
+	if (modCfg && checkVersion(version, modCfg.minVersion, modCfg.maxVersion)) {
 		const promise = (async () => {
-			const resourcePath = MODS[namespace]
-			const resourcesUrl = `https://raw.githubusercontent.com/${resourcePath}`
+			const resourcesUrl = `https://raw.githubusercontent.com/${modCfg.path}`
 			const id = item.id.path
 
 			// The order of operations for finding a visual representation of the block/item

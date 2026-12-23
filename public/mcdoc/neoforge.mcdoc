@@ -1,8 +1,13 @@
+// NeoForge
+// Version: 1.21.1 (21.1.268)
+// Source: https://github.com/neoforged/NeoForge/tree/1.21.x
+
 use ::java::data::worldgen::DecorationStep
 use ::java::data::worldgen::CarveStep
 use ::java::data::worldgen::biome::SpawnerData
 use ::java::data::worldgen::biome::MobSpawnCost
 use ::java::data::worldgen::biome::MobCategory
+use ::java::data::loot::LootCondition
 
 dispatch minecraft:resource[neoforge:biome_modifier] to struct BiomeModifier {
 	type: #[id] BiomeModifierType,
@@ -200,3 +205,37 @@ dispatch minecraft:resource[neoforge:data_map_waxables] to DataMap<#[id(registry
 		waxed: #[id="block"] string,
 	} |
 )>
+
+// Global Loot Modifiers
+dispatch minecraft:resource[neoforge:global_loot_modifiers] to struct GlobalLootModifiers {
+	replace?: boolean,
+	entries: [#[id] string],
+}
+
+enum(string) BuiltInLootModifierType {
+	AddTable = "neoforge:add_table",
+}
+
+type LootModifierType = (
+	#[misode_member_name="Built-In"] BuiltInLootModifierType |
+	string |
+)
+
+dispatch minecraft:resource[neoforge:loot_modifier] to struct GlobalLootModifier {
+	type: LootModifierType,
+	conditions: [LootCondition],
+	...neoforge:loot_modifier[[type]],
+}
+
+dispatch neoforge:loot_modifier[neoforge:add_table] to struct AddTableLootModifier {
+	table: #[id="loot_table"] string,
+}
+
+// Loot Conditions
+dispatch minecraft:loot_condition[neoforge:loot_table_id] to struct LootTableIdCondition {
+	loot_table_id: #[id="loot_table"] string,
+}
+
+dispatch minecraft:loot_condition[neoforge:can_item_perform_ability] to struct CanItemPerformAbility {
+	ability: string,
+}

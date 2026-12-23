@@ -20,6 +20,7 @@ use ::java::data::loot::function::Conditions as LootConditions
 use ::java::util::slot::EquipmentSlot
 use ::java::util::slot::EquipmentSlotGroup
 use ::java::data::util::MinMaxBounds
+use ::java::data::loot::LootFunction
 
 // ResourceKey: #[id="<registry>"] string
 // HolderSet: (#[misode_member_name="<registry> or Tag"] #[id(registry="<registry>", tags="allowed")] string | #[misode_member_name="<registry> List"] [#[id="<registry>"] string])
@@ -823,6 +824,11 @@ dispatch minecraft:loot_condition[mineraculous:has_item] to struct HasItem {
 dispatch minecraft:loot_condition[mineraculous:nearby_block] to struct NearbyBlock {
 	predicate: BlockPredicate,
 	radius?: int,
+}
+
+// Global Loot Modifiers
+dispatch neoforge:loot_modifier[mineraculous:modify_items] to struct ModifyItemsLootModifier {
+	function: LootFunction,
 }
 
 // Number Providers

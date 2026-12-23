@@ -1,0 +1,219 @@
+// Modonomicon
+// Version: 1.21.1 (1.123.4)
+// Source: https://github.com/klikli-dev/modonomicon/tree/version/1.21.1
+
+use ::java::world::item::ItemStack
+use ::java::data::recipe::Ingredient
+
+type BookIcon = (
+	#[misode_member_name="Item"] ItemStack |
+	#[misode_member_name="Texture"] struct BookTextureIcon {
+		texture: #[id] string,
+		width?: int @ 1..,
+		height?: int @ 1..,
+	} |
+	#[misode_member_name="ID"] #[id] string |
+)
+
+enum(string) BookDisplayMode {
+	Node = "node",
+	Index = "index",
+}
+
+// Conditions
+enum(string) BuiltInConditionType {
+	None = "modonomicon:none",
+	True = "modonomicon:true",
+	False = "modonomicon:false",
+	Advancement = "modonomicon:advancement",
+	ModLoaded = "modonomicon:mod_loaded",
+	EntryRead = "modonomicon:entry_read",
+	EntryUnlocked = "modonomicon:entry_unlocked",
+	CategoryHasVisibleEntries = "modonomicon:category_has_visible_entries",
+	And = "modonomicon:and",
+	Or = "modonomicon:or",
+	Not = "modonomicon:not",
+}
+
+type ConditionType = (
+	#[misode_member_name="Built-In"] BuiltInConditionType |
+	string |
+)
+
+struct BookCondition {
+	type: ConditionType,
+	...modonomicon:condition[[type]],
+}
+
+dispatch modonomicon:condition[modonomicon:none, modonomicon:true, modonomicon:false] to struct {}
+
+dispatch modonomicon:condition[modonomicon:advancement] to struct BookAdvancementCondition {
+	advancement_id: #[id="advancement"] string,
+	tooltip?: string,
+}
+
+dispatch modonomicon:condition[modonomicon:mod_loaded] to struct BookModLoadedCondition {
+	mod_id: string,
+	tooltip?: string,
+}
+
+dispatch modonomicon:condition[modonomicon:entry_read, modonomicon:entry_unlocked] to struct BookEntryCondition {
+	entry_id: string,
+}
+
+dispatch modonomicon:condition[modonomicon:category_has_visible_entries] to struct BookCategoryHasVisibleEntriesCondition {
+	category_id: string,
+}
+
+dispatch modonomicon:condition[modonomicon:and, modonomicon:or] to struct BookCompoundCondition {
+	children: [BookCondition],
+}
+
+dispatch modonomicon:condition[modonomicon:not] to struct BookNotCondition {
+	child: BookCondition,
+}
+
+// Pages
+enum(string) BuiltInPageType {
+	Text = "modonomicon:text",
+	Image = "modonomicon:image",
+	Spotlight = "modonomicon:spotlight",
+	CraftingRecipe = "modonomicon:crafting_recipe",
+	SmeltingRecipe = "modonomicon:smelting_recipe",
+	SmokingRecipe = "modonomicon:smoking_recipe",
+	BlastingRecipe = "modonomicon:blasting_recipe",
+	CampfireCookingRecipe = "modonomicon:campfire_cooking_recipe",
+	StonecuttingRecipe = "modonomicon:stonecutting_recipe",
+	SmithingRecipe = "modonomicon:smithing_recipe",
+	Entity = "modonomicon:entity",
+	Multiblock = "modonomicon:multiblock",
+	Empty = "modonomicon:empty",
+}
+
+type PageType = (
+	#[misode_member_name="Built-In"] BuiltInPageType |
+	string |
+)
+
+struct BookPageBase {
+	anchor?: string,
+	condition?: BookCondition,
+}
+
+struct BookPage {
+	type: PageType,
+	...BookPageBase,
+	...modonomicon:page[[type]],
+}
+
+dispatch modonomicon:page[modonomicon:text] to struct BookTextPage {
+	title?: string,
+	text: string,
+	show_title_separator?: boolean,
+	use_markdown_in_title?: boolean,
+}
+
+dispatch modonomicon:page[modonomicon:image] to struct BookImagePage {
+	images: [#[id] string],
+	title?: string,
+	text?: string,
+	border?: boolean,
+	use_legacy_rendering?: boolean,
+}
+
+dispatch modonomicon:page[modonomicon:spotlight] to struct BookSpotlightPage {
+	item: (
+		#[misode_member_name="Item"] ItemStack |
+		#[misode_member_name="Ingredient"] Ingredient |
+	),
+	title?: string,
+	text?: string,
+}
+
+dispatch modonomicon:page[
+	modonomicon:crafting_recipe,
+	modonomicon:smelting_recipe,
+	modonomicon:smoking_recipe,
+	modonomicon:blasting_recipe,
+	modonomicon:campfire_cooking_recipe,
+	modonomicon:stonecutting_recipe,
+	modonomicon:smithing_recipe,
+] to struct BookRecipePage {
+	title1?: string,
+	recipe_id_1?: #[id="recipe"] string,
+	title2?: string,
+	recipe_id_2?: #[id="recipe"] string,
+	text?: string,
+}
+
+dispatch modonomicon:page[modonomicon:entity] to struct BookEntityPage {
+	entity_id: #[id="entity_type"] string,
+	name?: string,
+	text?: string,
+	scale?: float,
+	offset?: float,
+	rotate?: boolean,
+	default_rotation?: float,
+}
+
+dispatch modonomicon:page[modonomicon:multiblock] to struct BookMultiblockPage {
+	multiblock_id: #[id] string,
+	multiblock_name?: string,
+	text?: string,
+	show_visualize_button?: boolean,
+}
+
+dispatch modonomicon:page[modonomicon:empty] to struct {}
+
+// Entry
+struct BookEntryParent {
+	entry: string,
+	draw_arrow?: boolean,
+	line_enabled?: boolean,
+	line_reversed?: boolean,
+}
+
+dispatch minecraft:resource[modonomicon:entry] to struct BookEntry {
+	category: string,
+	name: string,
+	description?: string,
+	icon: BookIcon,
+	x: int,
+	y: int,
+	sort_number?: int,
+	background_u_index?: int,
+	background_v_index?: int,
+	hide_while_locked?: boolean,
+	show_when_any_parent_unlocked?: boolean,
+	command_to_run_on_first_read?: string,
+	condition?: BookCondition,
+	parents?: [BookEntryParent],
+	pages?: [BookPage],
+}
+
+// Category
+struct BookCategoryBackgroundParallaxLayer {
+	background: #[id] string,
+	speed?: float,
+	vanish_zoom?: float,
+}
+
+dispatch minecraft:resource[modonomicon:category] to struct BookCategory {
+	name: string,
+	description?: string,
+	icon: BookIcon,
+	sort_number?: int,
+	display_mode?: BookDisplayMode,
+	background?: #[id] string,
+	background_width?: int @ 1..,
+	background_height?: int @ 1..,
+	max_scroll_x?: int @ 0..,
+	max_scroll_y?: int @ 0..,
+	background_texture_zoom_multiplier?: float,
+	background_parallax_layers?: [BookCategoryBackgroundParallaxLayer],
+	entry_textures?: #[id] string,
+	show_category_button?: boolean,
+	entry_to_open?: string,
+	open_entry_to_open_only_once?: boolean,
+	condition?: BookCondition,
+}

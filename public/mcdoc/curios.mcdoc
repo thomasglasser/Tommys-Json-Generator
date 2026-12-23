@@ -1,0 +1,64 @@
+// Curios
+// Version: 1.21.1 (9.6.1+1.21.1)
+// Source: https://github.com/TheIllusiveC4/Curios/tree/1.21.x
+
+enum(string) SlotOperation {
+	Set = "SET",
+	Add = "ADD",
+	Remove = "REMOVE",
+}
+
+enum(string) DropRule {
+	Default = "DEFAULT",
+	AlwaysDrop = "ALWAYS_DROP",
+	AlwaysKeep = "ALWAYS_KEEP",
+	Destroy = "DESTROY",
+}
+
+enum(string) BuiltInSlotValidator {
+	Tag = "curios:tag",
+	None = "curios:none",
+}
+
+type SlotValidator = (
+	#[misode_member_name="Built-In"] BuiltInSlotValidator |
+	string |
+)
+
+enum(string) BuiltInCurioSlot {
+	Back = "back",
+	Belt = "belt",
+	Body = "body",
+	Bracelet = "bracelet",
+	Charm = "charm",
+	Curio = "curio",
+	Feet = "feet",
+	Hands = "hands",
+	Head = "head",
+	Necklace = "necklace",
+	Ring = "ring",
+}
+
+type CurioSlot = (
+	#[misode_member_name="Built-In"] BuiltInCurioSlot |
+	string |
+)
+
+dispatch minecraft:resource[curios:slot] to struct SlotData {
+	replace?: boolean,
+	order?: int,
+	size?: int @ 0..,
+	operation?: SlotOperation,
+	use_native_gui?: boolean,
+	add_cosmetic?: boolean,
+	icon?: #[id] string,
+	drop_rule?: DropRule,
+	render_toggle?: boolean,
+	validators?: [SlotValidator],
+}
+
+dispatch minecraft:resource[curios:entities] to struct EntitiesData {
+	replace?: boolean,
+	entities: [#[id(registry="entity_type", tags="allowed")] string],
+	slots: [CurioSlot],
+}

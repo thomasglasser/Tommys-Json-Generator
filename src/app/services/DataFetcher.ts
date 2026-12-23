@@ -4,9 +4,29 @@ import { message } from '../Utils.js'
 import type { VersionId } from './Versions.js'
 import { checkVersion } from './Versions.js'
 
-export const MODS: Record<string, string> = {
-	mineraculous: 'Mineraculous/Resources/main/mineraculous',
-	mineraculouskamikotizations: 'Mineraculous/Resources/main/mineraculouskamikotizations',
+export interface ModResourceConfig {
+	path: string
+	minVersion?: string
+	maxVersion?: string
+}
+
+export const MODS: Record<string, ModResourceConfig> = {
+	mineraculous: {
+		path: 'Mineraculous/Resources/main/mineraculous',
+		minVersion: '1.21',
+		maxVersion: '1.21',
+	},
+	mineraculouskamikotizations: {
+		path: 'Mineraculous/Resources/main/mineraculouskamikotizations',
+		minVersion: '1.21',
+		maxVersion: '1.21',
+	},
+}
+
+export function getActiveMods(versionId: VersionId): [string, string][] {
+	return Object.entries(MODS)
+		.filter(([, cfg]) => checkVersion(versionId, cfg.minVersion, cfg.maxVersion))
+		.map(([modId, cfg]) => [modId, cfg.path])
 }
 
 const CACHE_NAME = 'misode-v2'
@@ -92,7 +112,7 @@ export async function fetchRegistries(versionId: VersionId) {
 		}
 
 		// Mods
-		for (const [modId, resourcePath] of Object.entries(MODS)) {
+		for (const [modId, resourcePath] of getActiveMods(versionId)) {
 			const resourcesUrl = `https://raw.githubusercontent.com/${resourcePath}`
 
 			// Registries
@@ -234,7 +254,8 @@ export async function fetchPreset(versionId: VersionId, registry: string, id: st
 		}
 
 		const modId = id.includes(':') ? id.split(':')[0] : null
-		const resourcePath = modId ? MODS[modId] : null
+		const modCfg = modId ? MODS[modId] : undefined
+		const resourcePath = modCfg && checkVersion(versionId, modCfg.minVersion, modCfg.maxVersion) ? modCfg.path : null
 
 		let url
 		if (modId && resourcePath) {
@@ -251,7 +272,7 @@ export async function fetchPreset(versionId: VersionId, registry: string, id: st
 			}
 		} else {
 			// Vanilla fallback
-			const type = ['atlases', 'blockstates', 'items', 'font', 'lang', 'models', 'equipment', 'post_effect'].includes(registry) ? 'assets' : 'data'
+			const type = ['atlases', 'blockstates', 'items', 'font', 'lang', 'models', 'equipment', 'particles', 'post_effect'].includes(registry) ? 'assets' : 'data'
 			url = `${mcmeta(version, type)}/${type}/minecraft/${registry}/${id}.json`
 		}
 
@@ -267,7 +288,7 @@ export async function fetchAllPresets(versionId: VersionId, registry: string) {
 	const version = config.versions.find(v => v.id === versionId)!
 	await validateCache(version)
 	try {
-		const type = ['atlas', 'block_definition', 'item_definition', 'model', 'font', 'lang', 'equipment', 'post_effect'].includes(registry) ? 'assets' : 'data'
+		const type = ['atlas', 'block_definition', 'item_definition', 'model', 'font', 'lang', 'equipment', 'particle', 'post_effect'].includes(registry) ? 'assets' : 'data'
 		return new Map<string, unknown>(Object.entries(await cachedFetch(`${mcmeta(version, 'summary')}/${type}/${registry}/data.min.json`)))
 	} catch (e) {
 		throw new Error(`Error occurred while fetching all ${registry} presets: ${message(e)}`)

@@ -926,6 +926,13 @@
       "wiki": "https://minecraft.wiki/w/Atlas"
     },
     {
+      "id": "particle",
+      "url": "assets/particle",
+      "path": "particles",
+      "tags": ["assets"],
+      "wiki": "https://minecraft.wiki/w/Particle_format"
+    },
+    {
       "id": "post_effect",
       "url": "assets/post-effect",
       "path": "post_effect",
@@ -1177,11 +1184,58 @@
       "wiki": "https://github.com/neoforged/NeoForge/blob/1.21.x/src/main/java/net/neoforged/neoforge/common/world/StructureModifiers.java"
     },
     {
-      "id": "loot-table-modifier:loot_modifier",
-      "url": "loot-table-modifier/loot_modifier",
-      "path": "loot-table-modifier/loot_modifier",
+      "id": "neoforge:loot_modifier",
+      "url": "neoforge/loot-modifier",
+      "path": "loot_modifiers",
       "tags": ["partners"],
-      "dependency": "loot-table-modifier"
+      "dependency": "neoforge",
+      "minVersion": "1.20.2",
+      "wiki": "https://docs.neoforged.net/docs/resources/server/glm/"
+    },
+    {
+      "id": "neoforge:global_loot_modifiers",
+      "url": "neoforge/global-loot-modifiers",
+      "path": "neoforge/loot_modifiers",
+      "tags": ["partners"],
+      "dependency": "neoforge",
+      "minVersion": "1.20.2",
+      "wiki": "https://docs.neoforged.net/docs/resources/server/glm/"
+    },
+    {
+      "id": "curios:slot",
+      "url": "curios/slot",
+      "path": "curios/slots",
+      "tags": ["partners"],
+      "dependency": "curios",
+      "minVersion": "1.20",
+      "wiki": "https://docs.illusivesoulworks.com/curios/slots/slot-register"
+    },
+    {
+      "id": "curios:entities",
+      "url": "curios/entities",
+      "path": "curios/entities",
+      "tags": ["partners"],
+      "dependency": "curios",
+      "minVersion": "1.20",
+      "wiki": "https://docs.illusivesoulworks.com/curios/slots/slot-register"
+    },
+    {
+      "id": "modonomicon:entry",
+      "url": "modonomicon/entry",
+      "path": "modonomicon/entries",
+      "tags": ["partners"],
+      "dependency": "modonomicon",
+      "minVersion": "1.20",
+      "wiki": "https://klikli-dev.github.io/modonomicon/docs/"
+    },
+    {
+      "id": "modonomicon:category",
+      "url": "modonomicon/category",
+      "path": "modonomicon/categories",
+      "tags": ["partners"],
+      "dependency": "modonomicon",
+      "minVersion": "1.20",
+      "wiki": "https://klikli-dev.github.io/modonomicon/docs/"
     }
   ],
   "legacyGuides": [
