@@ -9,8 +9,7 @@ import { useModal } from '../../contexts/Modal.jsx'
 import { useSpyglass, watchSpyglassUri } from '../../contexts/Spyglass.jsx'
 import { AsyncCancel, useActiveTimeout, useAsync, useLocalStorage, useSearchParam } from '../../hooks/index.js'
 import type { VersionId } from '../../services/index.js'
-import { checkVersion, fetchDependencyMcdoc, fetchPreset, fetchRegistries, getSnippet, shareSnippet } from '../../services/index.js'
-import { DEPENDENCY_URI } from '../../services/Spyglass.js'
+import { checkVersion, fetchPreset, fetchRegistries, getSnippet, shareSnippet } from '../../services/index.js'
 import { Store } from '../../Store.js'
 import { cleanUrl, genPath } from '../../Utils.js'
 import { FancyMenu } from '../FancyMenu.jsx'
@@ -97,13 +96,6 @@ export function SchemaGenerator({ gen, allowedVersions }: Props) {
 		}
 		if (!service || !uri) {
 			return AsyncCancel
-		}
-		// TODO: clear the dependencies that are not used
-		// Right now if you do this, the mcdoc breaks when switching back to the dependency later
-		if (gen.dependency) {
-			const dependency = await fetchDependencyMcdoc(gen.dependency)
-			const dependencyUri = `${DEPENDENCY_URI}${gen.dependency}.mcdoc`
-			await service.writeFile(dependencyUri, dependency)
 		}
 		if (text !== undefined) {
 			ignoreChange.current = true

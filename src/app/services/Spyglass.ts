@@ -15,7 +15,7 @@ import type { ConfigGenerator, ConfigVersion } from '../Config.js'
 import siteConfig from '../Config.js'
 import { computeIfAbsent, genPath } from '../Utils.js'
 import type { VanillaMcdocSymbols, VersionMeta } from './DataFetcher.js'
-import { fetchBlockStates, fetchRegistries, fetchVanillaMcdoc, fetchVersions, getVersionChecksum } from './DataFetcher.js'
+import { fetchBlockStates, fetchDependencyMcdoc, fetchRegistries, fetchVanillaMcdoc, fetchVersions, getVersionChecksum } from './DataFetcher.js'
 import { IndexedDbFileSystem } from './FileSystem.js'
 import type { VersionId } from './Versions.js'
 import { checkVersion } from './Versions.js'
@@ -432,9 +432,35 @@ const initialize: core.ProjectInitializer = async (ctx) => {
 	}
 
 	try {
+		const release = config.env.gameVersion as ReleaseVersion
+		const currentVersion = siteConfig.versions.find(v => {
+			return v.dynamic ? v.id === release : v.ref === release
+		})
+		const mcdocFiles: [string, string][] = [['builtin.mcdoc', builtinMcdoc]]
+		if (currentVersion) {
+			const deps = new Set<string>(
+				siteConfig.generators
+					.filter(gen => gen.dependency && checkVersion(currentVersion.id, gen.minVersion, gen.maxVersion))
+					.map(gen => gen.dependency!),
+			)
+			const loaded = await Promise.all([...deps].map(async (dep): Promise<[string, string] | undefined> => {
+				try {
+					const content = await fetchDependencyMcdoc(dep)
+					return [`${dep}.mcdoc`, content]
+				} catch (e) {
+					logger.warn(`[initialize] Failed to load dependency mcdoc ${dep}: ${e}`)
+					return undefined
+				}
+			}))
+			for (const entry of loaded) {
+				if (entry) {
+					mcdocFiles.push(entry)
+				}
+			}
+		}
 		meta.registerDependencyProvider('@misode-mcdoc', async () => {
-			const uri: string = new core.Uri('downloads/misode-mcdoc.tar.gz', cacheRoot).toString()
-			const buffer = await compressBall([['builtin.mcdoc', builtinMcdoc]])
+			const uri: string = new core.Uri(`downloads/misode-mcdoc-${currentVersion?.id ?? 'default'}.tar.gz`, cacheRoot).toString()
+			const buffer = await compressBall(mcdocFiles)
 			await core.fileUtil.writeFile(externals, uri, buffer)
 			return { type: 'tarball-file', uri }
 		})
