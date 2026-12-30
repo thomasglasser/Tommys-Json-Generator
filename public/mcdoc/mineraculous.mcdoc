@@ -290,6 +290,10 @@ dispatch mineraculous:transformation_edge_appearance[mineraculous:goo] to struct
 }
 
 // Particles
+dispatch minecraft:particle[mineraculous:magic_ladybug] to struct MagicLadybugParticle {
+	scale?: float @ 0.01..4.0,
+}
+
 dispatch minecraft:particle[mineraculous:orb] to struct OrbParticle {
 	color: #[color="composite_rgb"] int,
 	scale?: float @ 0..,
@@ -301,7 +305,11 @@ dispatch minecraft:particle[mineraculous:small_heart] to struct SmallHeartPartic
 }
 
 dispatch minecraft:particle[mineraculous:sparkle] to struct SparkleParticle {
-	scale?: float @ 0..,
+	scale?: float @ 0.01..4.0,
+}
+
+dispatch minecraft:particle[mineraculous:tool_spark] to struct ToolSparkParticle {
+	color: RGBA,
 }
 
 // Built-In Customization Setting Keys
@@ -622,6 +630,15 @@ dispatch minecraft:resource[mineraculous:data_map_ageables] to DataMap<#[id(regi
 	} |
 )>
 
+type PortalDestinations = struct {
+	from?: struct PortalDestinationFrom {
+		[#[id="dimension"] string]: #[id="dimension"] string,
+	},
+	otherwise?: #[id="dimension"] string,
+}
+
+dispatch minecraft:resource[mineraculous:data_map_portal_destinations] to DataMap<#[id(registry="block", tags="allowed")] string, PortalDestinations>
+
 type ProjectileDamageType = struct {
 	#[misode_member_name="Full"] damage_type: #[id="damage_type"] string,
 }
@@ -718,9 +735,20 @@ dispatch mineraculous:ability_action[mineraculous:replace_item_in_main_hand] to 
 	apply_sound?: string,
 }
 
-dispatch mineraculous:ability_action[mineraculous:revert_lucky_charm_targets_ability_effects] to struct RevertLuckyCharmTargetsAbilityEffects {
+struct ReversionSwarmProperties {
+	swarm_count?: int,
+	burst_radius?: int,
+	release_delay?: int,
+	instant?: boolean,
+	swarm_speed?: string,
 	revert_sound?: string,
+	swarm_particle?: string,
+	trail_particle?: string,
 }
+
+dispatch mineraculous:ability_action[mineraculous:revert_lucky_charm_targets_ability_effects] to ReversionSwarmProperties
+
+dispatch mineraculous:ability_action[mineraculous:summon_reversion_swarm] to ReversionSwarmProperties
 
 dispatch mineraculous:ability_action[mineraculous:right_hand_particles] to struct RightHandParticles {
 	particle: string,

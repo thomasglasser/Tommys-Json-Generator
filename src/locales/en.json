@@ -195,6 +195,7 @@
   "generator.mineraculous:data_map_miraculous_effects": "Miraculous Effects Data Map",
   "generator.mineraculous:data_map_miraculous_attribute_modifiers": "Miraculous Attribute Modifiers Data Map",
   "generator.mineraculous:data_map_ageables": "Ageables Data Map",
+  "generator.mineraculous:data_map_portal_destinations": "Portal Destinations Data Map",
   "generator.mineraculous:data_map_projectile_damage_types": "Projectile Damage Types Data Map",
   "generator.mineraculous:ability": "Ability",
   "generator.mineraculous:butterfly_variant": "Butterfly Variant",
